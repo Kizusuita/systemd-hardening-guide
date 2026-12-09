@@ -1,0 +1,62 @@
+ansible_user: Kizusuita
+
+# --- Target service ---
+service_name: example-daemon
+service_description: "Example hardened service"
+service_exec: /usr/bin/sleep infinity
+service_user: nobody
+service_group: nobody
+service_type: simple
+service_restart_policy: on-failure
+service_restart_sec: 5
+
+# --- Resource control (cgroups v2) ---
+# CPUWeight: CFS weight, range 1-10000, default 100
+# Higher = more CPU time relative to other services
+service_cpu_weight: 100
+
+# CPUQuota: hard cap as % of one core. "" = no cap
+service_cpu_quota: ""
+
+# MemoryHigh: soft limit, kernel reclaims aggressively above this
+# MemoryMax: hard limit, OOM kill above this. "" = no limit
+service_memory_high: ""
+service_memory_max: ""
+
+# TasksMax: maps to PIDs cgroup controller, caps fork bombs
+service_tasks_max: 64
+
+# --- Sandboxing ---
+service_no_new_privileges: "true"
+service_protect_system: strict         # strict = /usr /boot /efi read-only
+service_protect_home: "true"           # /home /root /run/user inaccessible
+service_private_tmp: "true"            # isolated /tmp and /var/tmp
+service_private_devices: "true"        # no access to physical devices
+service_protect_kernel_tunables: "true"
+service_protect_kernel_modules: "true"
+service_protect_kernel_logs: "true"
+service_protect_control_groups: "true"
+
+# --- Capability bounding ---
+# Empty = drop all capabilities
+service_capability_bounding_set: ""
+service_ambient_capabilities: ""
+
+# --- Syscall filtering ---
+service_syscall_filter: "@system-service" # You can change this name to literally whatever you want
+service_syscall_error_num: "EPERM" # "Operation Not Permitted", other options are 'ENOSYS' (Function not implemented) and SIGKILL
+
+# --- Filesystem ---
+# Paths the service can write to (overrides ProtectSystem=strict)
+service_read_write_paths: []
+
+# Paths to make completely inaccessible
+service_inaccessible_paths: []
+
+# --- Network ---
+service_private_network: "false"       # set true if service needs no network
+service_restrict_address_families: ""  # e.g. "AF_INET AF_INET6"
+
+# --- systemd-analyze audit ---
+# Minimum acceptable security score (UNSAFE threshold)
+audit_fail_threshold: "UNSAFE"
