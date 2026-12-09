@@ -1,0 +1,41 @@
+---
+- name: Run systemd-analyze security
+  ansible.builtin.command:
+    cmd: "systemd-analyze security {{ service_name }} --no-pager"
+  register: security_report
+  changed_when: false
+  when: not ansible_check_mode
+  tags: [audit]
+
+- name: Display report
+  ansible.builtin.debug:
+    var: security_report.stdout_lines
+  when: not ansible_check_mode
+  tags: [audit]
+
+- name: Extract overall exposure score and level
+  ansible.builtin.set_fact:
+    exposure_line: "{{ security_report.stdout_lines | select('search', 'Overall exposure level') | first }}"
+  when: not ansible_check_mode
+  tags: [audit]
+
+- name: Parse score and level
+  ansible.builtin.set_fact:
+    exposure_score: "{{ exposure_line.split()[-3] }}"
+    exposure_level: "{{ exposure_line.split()[-2] }}"
+  when: not ansible_check_mode
+  tags: [audit]
+
+- name: Show parsed result
+  ansible.builtin.debug:
+    msg: "{{ service_name }}: {{ exposure_score }} {{ exposure_level }}"
+  when: not ansible_check_mode
+  tags: [audit]
+
+- name: Fail if exposure level is in the failing set
+  ansible.builtin.fail:
+    msg: "{{ service_name }} scored {{ exposure_level }}. Review hardening variables."
+  when:
+    - not ansible_check_mode
+    - exposure_level in audit_fail_levels
+  tags: [audit]

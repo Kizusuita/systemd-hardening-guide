@@ -1,0 +1,26 @@
+---
+service_type: simple
+service_restart_policy: on-failure
+service_restart_sec: 5
+service_cpu_weight: 100
+service_cpu_quota: ""
+service_memory_high: ""
+service_memory_max: ""
+service_tasks_max: 64
+service_no_new_privileges: "true"
+service_protect_system: strict
+service_protect_home: "true"
+service_private_tmp: "true"
+service_private_devices: "true"
+service_protect_kernel_tunables: "true"
+service_protect_kernel_modules: "true"
+service_protect_kernel_logs: "true"
+service_protect_control_groups: "true"
+service_capability_bounding_set: ""
+service_ambient_capabilities: ""
+service_syscall_filter: "@system-service"
+service_syscall_error_num: "EPERM"
+service_read_write_paths: []
+service_inaccessible_paths: []
+service_private_network: "false"
+service_restrict_address_families: ""

@@ -1,0 +1,61 @@
+# Managed by Ansible - do not edit by hand!!
+[Unit]
+Description={{ service_description }}
+After=network.target
+
+[Service]
+Type={{ service_type }}
+ExecStart={{ service_exec }}
+Restart={{ service_restart_policy }}
+RestartSec={{ service_restart_sec }}
+User={{ service_user }}
+Group={{ service_group }}
+
+# --- Resource control (cgroups v2) ---
+CPUWeight={{ service_cpu_weight }}
+{% if service_cpu_quota %}
+CPUQuota={{ service_cpu_quota }}
+{% endif %}
+{% if service_memory_high %}
+MemoryHigh={{ service_memory_high }}
+{% endif %}
+{% if service_memory_max %}
+MemoryMax={{ service_memory_max }}
+{% endif %}
+TasksMax={{ service_tasks_max }}
+
+# --- Sandboxing ---
+NoNewPrivileges={{ service_no_new_privileges }}
+ProtectSystem={{ service_protect_system }}
+ProtectHome={{ service_protect_home }}
+PrivateTmp={{ service_private_tmp }}
+PrivateDevices={{ service_private_devices }}
+ProtectKernelTunables={{ service_protect_kernel_tunables }}
+ProtectKernelModules={{ service_protect_kernel_modules }}
+ProtectKernelLogs={{ service_protect_kernel_logs }}
+ProtectControlGroups={{ service_protect_control_groups }}
+
+# --- Capabilities (empty value = drop all) ---
+CapabilityBoundingSet={{ service_capability_bounding_set }}
+AmbientCapabilities={{ service_ambient_capabilities }}
+
+# --- Syscall filtering ---
+SystemCallFilter={{ service_syscall_filter }}
+SystemCallErrorNumber={{ service_syscall_error_num }}
+
+# --- Filesystem ---
+{% for path in service_read_write_paths %}
+ReadWritePaths={{ path }}
+{% endfor %}
+{% for path in service_inaccessible_paths %}
+InaccessiblePaths={{ path }}
+{% endfor %}
+
+# --- Network ---
+PrivateNetwork={{ service_private_network }}
+{% if service_restrict_address_families %}
+RestrictAddressFamilies={{ service_restrict_address_families }}
+{% endif %}
+
+[Install]
+WantedBy=multi-user.target

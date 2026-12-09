@@ -1,0 +1,4 @@
+---
+audit_fail_levels:
+  - UNSAFE
+  - EXPOSED

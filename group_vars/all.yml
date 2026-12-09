@@ -13,6 +13,7 @@ service_restart_sec: 5
 # --- Resource control (cgroups v2) ---
 # CPUWeight: CFS weight, range 1-10000, default 100
 # Higher = more CPU time relative to other services
+# CPUWeight -> cpu.weight (CFS weight, 1-10000, default 100). Soft: only matters under contention.
 service_cpu_weight: 100
 
 # CPUQuota: hard cap as % of one core. "" = no cap
@@ -57,6 +58,8 @@ service_inaccessible_paths: []
 service_private_network: "false"       # set true if service needs no network
 service_restrict_address_families: ""  # e.g. "AF_INET AF_INET6"
 
-# --- systemd-analyze audit ---
-# Minimum acceptable security score (UNSAFE threshold)
-audit_fail_threshold: "UNSAFE"
+# --- Audit ---
+# Exposure levels from systemd-analyze security that fail the play
+audit_fail_levels:
+  - UNSAFE
+  - EXPOSED

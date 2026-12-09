@@ -1,0 +1,7 @@
+---
+- name: Deploy, harden, and audit a systemd service
+  hosts: managed
+  become: true
+  roles:
+    - { role: systemd_harden, tags: [harden] }
+    - { role: systemd_audit,  tags: [audit] }
